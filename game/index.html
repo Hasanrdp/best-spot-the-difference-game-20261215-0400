@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <div id="lantern-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="scene-name">Scene 1 · Ember Harbor at Dusk</p>
+      </div>
+    </div>
+    <div id="counter" role="status" aria-live="polite">
+      <strong id="found-count">0 of 10 found</strong>
+      <span id="remain-count">10 still hiding</span>
+      <div id="dots" aria-hidden="true"></div>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Time</label><strong id="clock">0:00</strong></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×1</strong></div>
+      <div class="stat"><label>Misses</label><strong id="misses">0</strong></div>
+    </div>
+  </header>
+
+  <section id="panels">
+    <figure class="panel-card">
+      <figcaption><span class="tag">ORIGINAL</span><span class="panel-note">study this one</span></figcaption>
+      <canvas id="panel-left" width="560" height="470" tabindex="0"
+        aria-label="Original picture. Click a difference, or move the brass ring with arrow keys and press Enter."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-card">
+      <figcaption><span class="tag alt">THE TWIN</span><span class="panel-note">something changed…</span></figcaption>
+      <canvas id="panel-right" width="560" height="470" tabindex="0"
+        aria-label="Twin picture with hidden differences. Click a difference, or move the brass ring with arrow keys and press Enter."></canvas>
+    </figure>
+    <div id="banner" hidden>
+      <h2 id="banner-title">Scene clear!</h2>
+      <p id="banner-text"></p>
+      <div id="banner-stars" aria-hidden="true"></div>
+      <button id="banner-next" type="button">Next scene →</button>
+    </div>
+  </section>
+
+  <footer id="toolbar">
+    <nav id="scene-tabs" aria-label="Scenes">
+      <button type="button" data-scene="0" class="tab active">1 · Ember Harbor</button>
+      <button type="button" data-scene="1" class="tab">2 · Lantern Market</button>
+      <button type="button" data-scene="2" class="tab">3 · Star Observatory</button>
+    </nav>
+    <p id="message" role="status">Click either picture where the twins disagree. Wrong guesses cost 25 points and break your streak.</p>
+    <div id="actions">
+      <button id="hint-btn" type="button">Hint <span id="hints-left">(3)</span> · H</button>
+      <button id="restart-btn" type="button">Restart · R</button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound on</button>
+    </div>
+  </footer>
+  <p id="keys">Mouse: click a difference &nbsp;·&nbsp; Keyboard: ← ↑ ↓ → move the brass ring, Enter marks it, Tab switches picture, H hint, R restart, 1–3 scenes</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
